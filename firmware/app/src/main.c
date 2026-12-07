@@ -28,6 +28,7 @@
 #include <zephyr/sys/printk.h>
 
 #include "bthome.h"
+#include "battery.h"
 #include "buttons.h"
 #include "controls.h"
 #include "led.h"
@@ -149,21 +150,7 @@ static void power_off(void) {
   }
 }
 
-/* ---- battery gauge (calibration from feldd) ---- */
-
-#define BATT_RAW_EMPTY 1962
-#define BATT_RAW_FULL 2378
-static int battery_pct(int raw) {
-  if (raw < 0) {
-    return -1;
-  }
-  int pct = (raw - BATT_RAW_EMPTY) * 100 / (BATT_RAW_FULL - BATT_RAW_EMPTY);
-  if (pct < 0)
-    pct = 0;
-  if (pct > 100)
-    pct = 100;
-  return pct;
-}
+/* ---- battery gauge: battery_pct() lives in battery.c (fitted curve) ---- */
 
 static void charge_gauge(int pct, int chg, uint32_t blink) {
   if (!chg) { /* charge complete: all solid */

@@ -12,6 +12,7 @@ include(${ZEPHYR_BASE}/samples/subsys/usb/common/common.cmake)
 #   wiced_hci.c             — pure WICED-HCI wire codec (host-tested)
 #   module_link.c           — CYW20706 runtime link: reset sequencing + UART0
 #   bthome.c                — BTHome v2 payload codec + event classifier (host-tested)
+#   battery.c               — battery ADC -> remaining-charge curve (host-tested)
 target_sources(app PRIVATE
     src/main.c
     src/buttons.c
@@ -21,6 +22,7 @@ target_sources(app PRIVATE
     src/wiced_hci.c
     src/module_link.c
     src/bthome.c
+    src/battery.c
     src/cybt_dl.c)          # pure download-protocol core (host-tested); safe to always build
 # DEV-ONLY module flasher + dumper. bt_wire.c is the shared download-mode UART
 # layer, compiled for either build. bt_download.c (flasher) #includes the
